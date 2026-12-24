@@ -416,11 +416,6 @@ html:not(.js) .flutuantes.ativo .flut,
 /* temas na fonte mais parecida com a da logo (AÇAÍ do topo e REGIONAL do rodapé ficam como estavam) */
 @font-face{font-family:"Lilita One";src:url("fonte/lilita.woff2") format("woff2");font-display:swap}
 .titulo,.variante-nome,.lado-titulo,.pontos b,.pontos strong,.cartao h3,.monte-palavra,.monte-resumo b,.acende li{font-family:"Lilita One","Arial Black",sans-serif;font-style:normal;font-weight:400;letter-spacing:.005em}
-/* leite no copo que acabou de descer: mesmos quadros do "Como pedir" */
-#leite-chegada{position:absolute;left:-4%;top:-43.18%;width:108%;height:145.45%;z-index:2;pointer-events:none;-webkit-mask-image:linear-gradient(transparent,#000 16%);mask-image:linear-gradient(transparent,#000 16%)}
-.derrama{background:var(--escuro)}
-.derrama>.apresenta{position:sticky;top:var(--gruda,0px)}
-.derrama-folga{height:150vh;height:150svh}
 </style>
 </head>
 <body>
@@ -841,9 +836,7 @@ html:not(.js) .flutuantes.ativo .flut,
         return;
       }
       raiz.classList.add("viagem");
-      const fixa = $("#apresenta"); fixa.style.position = "relative"; fixa.style.top = "0px";
       const lista = [vaga, ...paradas].map(posicao);
-      fixa.style.position = fixa.style.top = "";
       // em que rolagem cada parada fica no centro da tela (a vaga do topo é a rolagem 0)
       lista.forEach((p, i) => {
         p.rolagem = i === 0 ? 0 : Math.max(lista[i - 1].rolagem + 120, p.by - p.h / 2 - innerHeight / 2);
@@ -1087,30 +1080,6 @@ copo(topo.dataset.variante).forEach(el=>el.animate([{transform:'translateX('+(la
 });
 topo.addEventListener('pointercancel',solta);topo.addEventListener('pointerleave',solta);
 })();
-</script>
-<script>
-(()=>{const parada=document.getElementById('parada-1'),sec=document.getElementById('apresenta');
-if(!parada||!sec||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-// a seção fica parada com o copo no meio da tela enquanto a rolagem derrama o leite
-const volta=document.createElement('div');volta.className='derrama';sec.before(volta);volta.appendChild(sec);
-const folga=document.createElement('div');folga.className='derrama-folga';volta.appendChild(folga);
-const c=document.createElement('canvas');c.id='leite-chegada';c.width=540;c.height=960;c.setAttribute('aria-hidden','true');parada.appendChild(c);
-const g=c.getContext('2d'),q=Array.from({length:72},(_,i)=>{const m=new Image();m.src='img/leite/q'+String(i).padStart(2,'0')+'.webp';return m});
-let topo=0,largura=0,p=null,antes=0,rodando=false,feito=-1;
-const mede=()=>{largura=innerWidth;topo=(innerHeight-parada.offsetHeight)/2-(parada.getBoundingClientRect().top-sec.getBoundingClientRect().top);sec.style.setProperty('--gruda',topo+'px')};
-const alvo=()=>Math.min(1,Math.max(0,(topo-volta.getBoundingClientRect().top)/(folga.offsetHeight*.92)));
-const quadro=t=>{const dt=antes?Math.min(64,t-antes):16;antes=t;const a=alvo();
-p=p===null?a:p+(a-p)*(1-Math.exp(-dt/160));if(Math.abs(a-p)<.002)p=a;
-const x=p*71,i=Math.floor(x),f=x-i,m=q[i],n=q[Math.min(71,i+1)];
-if(x!==feito&&m.complete&&m.naturalWidth&&n.complete&&n.naturalWidth){feito=x;g.clearRect(0,0,c.width,c.height);
-if(p>0){g.globalCompositeOperation='source-over';g.globalAlpha=1-f;g.drawImage(m,0,0,c.width,c.height);
-g.globalCompositeOperation='lighter';g.globalAlpha=f;g.drawImage(n,0,0,c.width,c.height);g.globalAlpha=1}}
-if(p!==a)requestAnimationFrame(quadro);else{rodando=false;antes=0}};
-const liga=()=>{if(!rodando){rodando=true;requestAnimationFrame(quadro)}};
-addEventListener('scroll',liga,{passive:true});
-addEventListener('resize',()=>{if(innerWidth!==largura||!matchMedia('(pointer: coarse)').matches){mede();liga()}});
-addEventListener('load',()=>{mede();liga()});document.fonts?.ready.then(()=>{mede();liga()});
-q.forEach(m=>m.onload=liga);mede();liga()})();
 </script>
 </body>
 </html>
