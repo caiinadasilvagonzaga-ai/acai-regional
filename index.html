@@ -410,6 +410,9 @@ html:not(.js) .flutuantes.ativo .flut,
 .topo .vaga.arrastando{cursor:grabbing;transition:none}
 .pronto .topo .vaga,.topo.pronto .vaga{transition-property:opacity,transform,filter,translate;transition-duration:.7s,1.1s,.8s,.35s}
 .topo .vaga.arrastando{transition-duration:0s!important}
+/* uma sombra só em cada pote: a do chão */
+.fecho-produtos .pote img{filter:none!important}
+.fecho-produtos .pote::before{bottom:-4%;height:9%;left:18%;width:68%;background:radial-gradient(closest-side,rgba(8,0,12,.75),rgba(8,0,12,.4) 55%,transparent)}
 </style>
 </head>
 <body>
@@ -605,9 +608,9 @@ html:not(.js) .flutuantes.ativo .flut,
   <p class="selo-fecho" data-revela="surgir">Faça seu pedido</p>
   <h2 class="titulo" data-letras>Bateu vontade <em>de açaí?</em></h2>
   <div class="fecho-produtos">
-    <div class="pote"><img class="sombra" src="img/sombra-2.webp" alt="" aria-hidden="true" loading="lazy"><img src="img/produto-2.webp" alt="Morango" data-revela="subir" data-inteiro loading="lazy"></div>
-    <div class="pote"><img class="sombra" src="img/sombra-1.webp" alt="" aria-hidden="true" loading="lazy"><img src="img/produto-1.webp" alt="Clássico" data-revela="subir" data-inteiro loading="lazy"></div>
-    <div class="pote"><img class="sombra" src="img/sombra-3.webp" alt="" aria-hidden="true" loading="lazy"><img src="img/produto-3.webp" alt="Cupuaçu" data-revela="subir" data-inteiro loading="lazy"></div>
+    <div class="pote"><img src="img/produto-2.webp" alt="Morango" data-revela="subir" data-inteiro loading="lazy"></div>
+    <div class="pote"><img src="img/produto-1.webp" alt="Clássico" data-revela="subir" data-inteiro loading="lazy"></div>
+    <div class="pote"><img src="img/produto-3.webp" alt="Cupuaçu" data-revela="subir" data-inteiro loading="lazy"></div>
   </div>
   <p class="fecho-selecao" id="fecho-selecao" aria-live="polite">Sua seleção está vazia. Toque no + de um produto pra guardar.</p>
   <div class="fecho-acoes">
