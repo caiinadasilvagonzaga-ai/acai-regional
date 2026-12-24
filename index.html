@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<!-- Modelo: Site de Produto. © 2026 Enzo Barbatto — Sparo Automações. Uso conforme LICENCA.md. -->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Açaí Regional — peça o seu</title>
+  <meta name="claude:search" content="Site de vitrine do Açaí Regional. A pessoa troca de sabor, monta o copo com acompanhamentos e pede pelo WhatsApp por um botão flutuante. Prévia com imagens ilustrativas.">
+  <meta name="description" content="Açaí Regional: monte o seu e peça pelo WhatsApp.">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Figtree:wght@400;500;600;700&family=Rubik:ital,wght@0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet">
+  <style>
+/* Site de Produto — modelo. © 2026 Enzo Barbatto — Sparo Automações. Uso conforme LICENCA.md.
+   Cores da prévia Açaí Regional. A cor do "mundo" de cada variante
+   vem do botão do trocador (data-cor / data-cor-luz) e só a primeira precisa estar aqui. */
+
+:root {
+  --mundo: #3B0A55;
+  --mundo-luz: #8133A8;
+  --escuro: #22062F;
+  --breu: #14031D;
+  --claro: #FFF7EA;
+  --claro-2: #EFE6D2;
+  --nuvem: #F1E4F8;
+  --acento: #FFC63A;
+  --acento-tinta: #2A1B00;   /* texto em cima do acento */
+  --tinta: #2E0B40;          /* texto em fundo claro */
+  --tinta-suave: #745885;
+  --titulo: "Rubik", "Arial Black", sans-serif;
+  --texto: "Figtree", system-ui, sans-serif;
+  --mao: "Caveat Brush", "Segoe Script", cursive;
+  --margem: clamp(20px, 6vw, 96px);
+  --mola: cubic-bezier(.34, 1.56, .64, 1);
+  --suave: cubic-bezier(.2, .8, .2, 1);
+  /* tela padrão dos produtos (a mesma do tratar-imagens.mjs): largura / altura */
+  --proporcao: 1000 / 1320;
+  --proporcao-n: 0.7576;     /* 1000 ÷ 1320 */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: var(--texto); font-size: 17px; line-height: 1.5; color: var(--tinta); background: var(--claro); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+main { overflow-x: clip; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; padding: 0; }
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; border-radius: 6px; }
+
+/* ---------- peças comuns ---------- */
+
+.titulo { font: italic 900 clamp(40px, 5.6vw, 92px)/.94 var(--titulo); text-transform: uppercase; letter-spacing: -.015em; color: #fff; text-wrap: balance; }
+.titulo em { font-style: inherit; color: var(--acento); }
+.titulo.tinta { color: var(--tinta); }
+.titulo.tinta em { color: var(--mundo); }
+.mao { font: 400 clamp(26px, 2.5vw, 40px)/1 var(--mao); color: var(--acento); transform: rotate(-2deg); transform-origin: left center; margin-top: 10px; }
+.mao-escura { color: var(--mundo); }
+
+.botao { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 24px; border-radius: 999px; font: 700 15px/1 var(--texto); text-decoration: none; white-space: nowrap; transition: transform .25s var(--mola), background-color .2s, color .2s, box-shadow .2s; }
+.botao:hover { transform: translateY(-2px) scale(1.03); }
+.botao:active { transform: scale(.97); }
+.botao-acento { background: var(--acento); color: var(--acento-tinta); box-shadow: 0 6px 0 rgba(0, 0, 0, .18); }
+.botao-fio { color: #fff; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .55); }
+.botao-fio:hover { background: #fff; color: var(--tinta); }
+.botao-escuro { background: var(--tinta); color: #fff; }
+.botao-fio-escuro { color: var(--tinta); box-shadow: inset 0 0 0 2px rgba(46, 11, 64, .35); }
+.botao-fio-escuro:hover { background: var(--tinta); color: #fff; }
+.cartao-linha { font: 700 12px/1 var(--texto); letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+
+/* ---------- revelações (só com JavaScript; sem ele, tudo já aparece) ---------- */
+
+.js [data-revela] { opacity: 0; transition: opacity .9s var(--suave), transform .9s var(--suave); }
+.js [data-revela="subir"] { transform: translateY(36px); }
+.js [data-revela="crescer"] { transform: scale(.6) rotate(-12deg); }
+.js [data-revela].visto { opacity: 1; transform: none; }
+
+.js [data-letras] .l { display: inline-block; opacity: 0; transform: translateY(.55em) rotateX(-85deg); transform-origin: 50% 100%; transition: opacity .5s ease-out, transform .7s var(--suave); transition-delay: calc(var(--i) * 26ms); }
+.js [data-letras] .p { display: inline-block; white-space: nowrap; perspective: 600px; }
+.js [data-letras].visto .l { opacity: 1; transform: none; }
+
+/* ---------- menu ---------- */
+
+.menu { position: fixed; top: 14px; left: var(--margem); right: var(--margem); z-index: 60; display: flex; align-items: center; gap: 28px; padding: 8px 8px 8px 22px; border-radius: 999px; color: #fff; transition: background-color .35s, box-shadow .35s; }
+.menu.rolou { background: color-mix(in srgb, var(--escuro) 88%, transparent); backdrop-filter: blur(12px); box-shadow: 0 10px 30px rgba(0, 0, 0, .25); }
+.marca { font: 900 22px/1 var(--titulo); text-transform: uppercase; text-decoration: none; }
+.menu-links { display: flex; gap: 26px; margin-left: auto; }
+.menu-links a { font: 600 15px/1 var(--texto); text-decoration: none; opacity: .85; padding: 8px 2px; }
+.menu-links a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 6px; }
+.menu-selecao { font: 600 14px/1 var(--texto); text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+.menu-selecao b { display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 999px; background: rgba(255, 255, 255, .18); font-size: 13px; transition: background-color .25s, transform .3s var(--mola); }
+.menu-selecao.tem b { background: var(--acento); color: var(--acento-tinta); }
+.menu-selecao.pulo b { transform: scale(1.35); }
+.menu .botao { min-height: 42px; padding: 0 20px; box-shadow: none; }
+
+/* ---------- CENA 1: topo ---------- */
+
+.topo {
+  --mx: 0; --my: 0;
+  --produto-h: min(84vh, 60vw);
+  position: relative; z-index: 3;            /* acima das seções seguintes: o produto passa por cima delas */
+  height: 100vh; height: 100svh; min-height: 640px;
+  background: var(--mundo); color: #fff;
+  transition: background-color .9s ease;
+}
+.topo-fundo { position: absolute; inset: 0; overflow: hidden; }
+.topo-brilho { position: absolute; left: 50%; top: 52%; width: 110vmin; height: 110vmin; transform: translate(-50%, -50%); background: radial-gradient(circle, var(--mundo-luz), transparent 65%); opacity: .75; transition: background .9s ease; }
+.palavra { position: absolute; left: 0; right: 0; top: 15vh; text-align: center; font: italic 900 clamp(90px, 20vw, 380px)/.8 var(--titulo); letter-spacing: -.035em; white-space: nowrap; color: #fff; }
+.js .palavra { transform: translateY(18%); opacity: 0; transition: transform 1s var(--suave) .2s, opacity .6s ease .2s; }
+.pronto .palavra { transform: none; opacity: 1; }
+.faixa-curva { position: absolute; left: -8%; right: -8%; bottom: -1px; height: 12vh; background: var(--escuro); border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
+
+/* flutuantes: só os da variante ativa aparecem */
+.flutuantes { position: absolute; inset: 0; pointer-events: none; }
+.flut { position: absolute; opacity: 0; transform: translate(calc(var(--mx) * var(--d) * 1px), calc(var(--my) * var(--d) * 1px)) scale(.3) rotate(-40deg); transition: opacity .45s ease, transform .8s var(--mola); }
+.flut img { width: 100%; animation: boia 6s ease-in-out infinite; filter: drop-shadow(0 18px 18px rgba(0, 0, 0, .25)); }
+.f1 { left: 6%; top: 14%; width: clamp(90px, 12vw, 210px); }
+.f2 { right: 8%; top: 22%; width: clamp(70px, 8.5vw, 150px); }
+.f3 { left: 2%; bottom: 18%; width: clamp(80px, 10vw, 180px); filter: blur(4px); }
+.f4 { right: 24%; bottom: 14%; width: clamp(50px, 6vw, 110px); filter: blur(1.5px); }
+.f2 img { animation-duration: 7.5s; animation-delay: -2s; }
+.f3 img { animation-duration: 9s; animation-delay: -4s; }
+.f4 img { animation-duration: 5s; animation-delay: -1s; }
+@keyframes boia { 0%, 100% { transform: translateY(-9px) rotate(-3deg); } 50% { transform: translateY(9px) rotate(4deg); } }
+html:not(.js) .flutuantes.ativo .flut,
+.pronto .flutuantes.ativo .flut { opacity: 1; transform: translate(calc(var(--mx) * var(--d) * 1px), calc(var(--my) * var(--d) * 1px)) scale(1) rotate(0deg); }
+.pronto .flutuantes.ativo .f2 { transition-delay: .08s; }
+.pronto .flutuantes.ativo .f3 { transition-delay: .16s; }
+.pronto .flutuantes.ativo .f4 { transition-delay: .24s; }
+
+/* a vaga e o produto que viaja (app.js move o .viajante) */
+.vaga { position: absolute; z-index: 4; height: var(--produto-h); width: calc(var(--produto-h) * var(--proporcao-n)); left: calc(50% - var(--produto-h) * var(--proporcao-n) / 2); bottom: 5vh; pointer-events: none; }
+.js .vaga { opacity: 0; transform: translateY(9vh) scale(.88); filter: blur(14px); transition: opacity .7s ease .4s, transform 1.1s var(--suave) .4s, filter .8s ease .4s; }
+.pronto .vaga { opacity: 1; transform: none; filter: none; }
+.viajante { position: absolute; inset: 0; transform-origin: 50% 100%; will-change: transform; filter: drop-shadow(0 34px 28px rgba(0, 0, 0, .3)); }
+.produto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; opacity: 0; transform: translateX(26%) rotate(10deg) scale(.9); transition: transform .75s var(--suave), opacity .4s ease; }
+.produto.ativo { opacity: 1; transform: none; }
+.produto.saindo { opacity: 0; transform: translateX(-28%) rotate(-12deg) scale(.9); }
+
+.topo-texto { position: absolute; z-index: 5; left: var(--margem); bottom: 20vh; width: min(25vw, calc(50vw - var(--produto-h) * .38 - var(--margem))); min-width: 200px; container-type: inline-size; }
+.rotulo { font: 700 13px/1 var(--texto); letter-spacing: .12em; text-transform: uppercase; margin-bottom: 16px; }
+.rotulo span { opacity: .65; }
+.variante-textos { display: grid; }
+.variante-texto { grid-area: 1 / 1; opacity: 0; transform: translateY(16px); transition: opacity .4s ease, transform .5s var(--suave); pointer-events: none; }
+.variante-texto.ativo { opacity: 1; transform: none; transition-delay: .15s; pointer-events: auto; }
+.variante-nome { font: italic 900 clamp(22px, 12cqw, 52px)/.98 var(--titulo); text-transform: uppercase; }
+.variante-nome em { display: block; font-style: inherit; color: var(--acento); }
+.variante-desc { margin-top: 14px; font-size: clamp(15px, 1.15vw, 18px); max-width: 30ch; opacity: .92; }
+.topo-acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.js .topo-texto, .js .topo-lado { opacity: 0; transform: translateY(20px); transition: opacity .6s ease .8s, transform .7s var(--suave) .8s; }
+.pronto .topo-texto, .pronto .topo-lado { opacity: 1; transform: none; }
+
+.topo-lado { position: absolute; z-index: 5; right: var(--margem); bottom: 22vh; width: min(20vw, calc(50vw - var(--produto-h) * .38 - var(--margem))); min-width: 190px; }
+.lado-titulo { font: italic 900 clamp(16px, 1.35vw, 21px)/1.1 var(--titulo); text-transform: uppercase; }
+.trocador { display: flex; gap: 10px; margin-top: 16px; }
+.trocador button { position: relative; width: clamp(54px, 5vw, 72px); aspect-ratio: 1; border-radius: 20px; background: rgba(255, 255, 255, .14); overflow: hidden; transition: background-color .25s, box-shadow .25s, transform .3s var(--mola); }
+.trocador button:hover { transform: translateY(-3px); background: rgba(255, 255, 255, .24); }
+.trocador button[aria-pressed="true"] { background: rgba(255, 255, 255, .95); box-shadow: inset 0 0 0 3px var(--acento); }
+.trocador img { position: absolute; left: 8%; width: 84%; bottom: 6%; }
+.trocador span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ---------- CENA 2: apresentação (o produto pousa aqui) ---------- */
+
+.apresenta { position: relative; background: var(--escuro); color: #fff; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: 5vw; padding: clamp(110px, 18vh, 190px) var(--margem) clamp(90px, 16vh, 170px); }
+/* a parada tem proporção fixa: a medida não muda quando a imagem termina de carregar */
+.parada { position: relative; justify-self: center; height: min(72vh, 52vw); aspect-ratio: var(--proporcao); }
+.parada .produto { filter: drop-shadow(0 30px 26px rgba(0, 0, 0, .35)); }
+/* enquanto o produto viaja, a imagem da parada espera; quando ele chega, ela assume (passagem de bastão) */
+.viagem .parada:not(.chegou) .produto { visibility: hidden; }
+.em-volta { position: absolute; z-index: 1; filter: drop-shadow(0 14px 12px rgba(0, 0, 0, .3)); }
+.e1 { left: -14%; top: 30%; width: 30%; }
+.e2 { right: -12%; top: 12%; width: 24%; }
+.apresenta .titulo em { display: block; }
+.pontos { margin-top: 36px; display: grid; gap: 12px; max-width: 520px; }
+.pontos li { display: flex; align-items: center; gap: 18px; padding: 16px 20px; border-radius: 18px; background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); }
+.pontos b { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--acento); color: var(--acento-tinta); font: 900 18px/1 var(--titulo); }
+.pontos strong { display: block; font: italic 800 19px/1.15 var(--titulo); }
+.pontos span { font-size: 15px; opacity: .75; }
+
+/* ---------- CENA 3: a linha (cartões) ---------- */
+
+.linha { background: var(--claro); padding: clamp(110px, 18vh, 180px) var(--margem) clamp(80px, 12vh, 140px); }
+.cartoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: clamp(14px, 1.6vw, 24px); margin-top: clamp(40px, 7vh, 70px); }
+.cartao { --cor: var(--mundo); position: relative; isolation: isolate; display: flex; flex-direction: column; margin-top: 46%; border-radius: 26px; padding: 0 clamp(16px, 1.4vw, 22px) clamp(16px, 1.4vw, 22px); color: #fff; background: linear-gradient(160deg, rgba(255, 255, 255, .14), transparent 45%), var(--cor); container-type: inline-size; }
+/* o produto sai por cima do cartão */
+.cartao-produto { position: relative; z-index: 2; width: 92%; margin: -62% auto 6px; aspect-ratio: var(--proporcao); filter: drop-shadow(0 16px 14px rgba(0, 0, 0, .25)); transition: transform .45s var(--mola); }
+.cartao-produto > img:first-child { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+.cartao-produto .solto { position: absolute; right: -6%; top: 14%; width: 30%; filter: drop-shadow(0 8px 6px rgba(0, 0, 0, .22)); }
+.cartao:hover .cartao-produto { transform: translateY(-10px) rotate(-4deg) scale(1.05); }
+.js .cartao:not(.chegou) .cartao-produto { transform: translateY(30%) scale(.8); opacity: 0; }
+.js .cartao .cartao-produto { transition: transform .8s var(--mola), opacity .4s ease; }
+.cartao h3 { font: italic 900 clamp(18px, 11cqw, 30px)/1 var(--titulo); text-transform: uppercase; margin-top: 8px; }
+.cartao p:not(.cartao-linha) { font-size: 15px; line-height: 1.35; opacity: .86; margin: 8px 0 18px; flex: 1; }
+
+.mais { position: relative; align-self: flex-end; width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 255, 255, .2); transition: background-color .2s, transform .35s var(--mola); }
+.mais::before, .mais::after { content: ""; position: absolute; left: 50%; top: 50%; width: 16px; height: 2.5px; border-radius: 2px; background: currentColor; transform: translate(-50%, -50%); transition: transform .35s var(--mola), width .25s; }
+.mais::after { transform: translate(-50%, -50%) rotate(90deg); }
+.mais:hover { transform: scale(1.12); }
+.mais[aria-pressed="true"] { background: #fff; color: var(--tinta); }
+.mais[aria-pressed="true"]::before { width: 9px; transform: translate(-95%, 55%) rotate(45deg); }
+.mais[aria-pressed="true"]::after { width: 17px; transform: translate(-30%, -50%) rotate(-50deg); }
+
+/* ---------- CENA 4: monte o seu ---------- */
+
+.monte { background: var(--nuvem); padding: clamp(50px, 8vh, 90px) 0 clamp(100px, 14vh, 170px); overflow: hidden; }
+.monte-palavra { text-align: center; font: italic 900 clamp(60px, 17vw, 320px)/.86 var(--titulo); letter-spacing: -.035em; white-space: nowrap; color: var(--mundo); }
+.monte-grade { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: center; gap: 4vw; padding: clamp(10px, 3vh, 40px) var(--margem) 0; }
+.monte-produto { position: relative; justify-self: center; width: min(100%, 420px); aspect-ratio: var(--proporcao); }
+.monte-produto > img { position: relative; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 30px 24px rgba(46, 11, 64, .25)); }
+.monte-produto > img[data-v]:not(.ativo) { display: none; }
+/* zona onde os itens pousam: ajuste ao topo/abertura do seu produto */
+.monte-zona { position: absolute; z-index: 2; left: 24%; right: 24%; top: 20%; height: 14%; }
+.caido { position: absolute; width: 30%; transform: translate(-50%, -50%) translateY(-340px) rotate(var(--r0)) scale(.5); opacity: 0; transition: transform .75s cubic-bezier(.3, 1.35, .5, 1), opacity .25s ease; filter: drop-shadow(0 8px 6px rgba(0, 0, 0, .25)); pointer-events: none; }
+.caido.pousou { transform: translate(-50%, -50%) rotate(var(--r1)) scale(1); opacity: 1; }
+.caido.saiu { transform: translate(-50%, -50%) translateY(120px) scale(.4); opacity: 0; transition: transform .4s ease-in, opacity .3s; }
+.monte-produto.tremeu > img { animation: treme .4s ease-out; }
+@keyframes treme { 30% { transform: translateY(8px) scale(1.02, .98); } 60% { transform: translateY(-3px); } }
+.opcoes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 30px; max-width: 520px; }
+.opcoes button { display: flex; align-items: center; gap: 10px; min-height: 62px; padding: 6px 12px 6px 6px; border-radius: 18px; background: #fff; font: 700 15px/1.1 var(--texto); color: var(--tinta); text-align: left; box-shadow: 0 2px 0 rgba(46, 11, 64, .1); transition: transform .3s var(--mola), box-shadow .2s; }
+.opcoes button:hover { transform: translateY(-4px) rotate(-1.5deg); box-shadow: 0 10px 18px rgba(46, 11, 64, .16); }
+.opcoes button:active { transform: scale(.94); }
+.opcoes img { width: 50px; height: 50px; object-fit: contain; flex: none; }
+.monte-resumo { margin-top: 26px; font-size: 17px; max-width: 520px; min-height: 3em; }
+.monte-resumo span { color: var(--tinta-suave); }
+.monte-resumo b { font: italic 800 19px/1.3 var(--titulo); color: var(--mundo); }
+.monte-acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+
+/* ---------- CENA 5: por dentro (cena presa curta) ---------- */
+
+.destaque { position: relative; background: var(--breu); color: #fff; }
+.js .destaque[data-etapa] { height: calc(var(--telas, 2.6) * 100vh); }
+.palco { position: sticky; top: 0; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; overflow: hidden; background: radial-gradient(ellipse 60% 70% at 72% 50%, color-mix(in srgb, var(--mundo) 55%, var(--breu)), var(--breu) 70%); }
+.destaque-miolo { width: 100%; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: center; gap: 3vw; padding: 80px var(--margem) 40px; }
+.destaque .cartao-linha { color: var(--acento); opacity: 1; margin-bottom: 14px; }
+.acende { margin-top: 34px; display: grid; gap: 6px; }
+.acende li { position: relative; padding-left: .7em; font: italic 900 clamp(26px, 4vw, 64px)/1.08 var(--titulo); text-transform: uppercase; color: #fff; transition: color .45s ease, transform .5s var(--suave); }
+.acende li::before { content: ""; position: absolute; left: 0; top: .42em; width: .28em; height: .28em; border-radius: 50%; background: var(--acento); transition: transform .4s var(--mola), opacity .3s; }
+/* sem JavaScript (e com "reduzir movimento") a lista já vem acesa; com ele, acende uma por vez */
+.destaque[data-etapa] .acende li { color: rgba(255, 255, 255, .16); transform: translateX(-10px); }
+.destaque[data-etapa] .acende li::before { transform: scale(0); opacity: 0; }
+.destaque[data-etapa] .acende li.acesa { color: #fff; transform: none; }
+.destaque[data-etapa] .acende li.acesa::before { transform: none; opacity: 1; }
+.destaque-produto { justify-self: center; width: min(100%, 50vh, 420px); aspect-ratio: var(--proporcao); }
+.destaque-produto img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 34px 30px rgba(0, 0, 0, .45)); transform: rotate(calc(-7deg + var(--progresso, .5) * 12deg)) scale(calc(.86 + var(--progresso, .5) * .2)); }
+
+/* ---------- CENA 6: fecho ---------- */
+
+.fecho { background: radial-gradient(ellipse 70% 60% at 50% 62%, var(--mundo-luz), var(--mundo) 70%); color: #fff; text-align: center; padding: clamp(110px, 18vh, 190px) var(--margem) clamp(70px, 11vh, 120px); overflow: hidden; }
+.selo-fecho { display: inline-block; padding: 8px 16px; border-radius: 999px; background: var(--acento); color: var(--acento-tinta); font: 700 12px/1 var(--texto); letter-spacing: .12em; text-transform: uppercase; margin-bottom: 22px; }
+.fecho .titulo { max-width: 16ch; margin: 0 auto; }
+.fecho .titulo em { display: block; }
+.fecho-produtos { display: flex; justify-content: center; align-items: flex-end; margin: clamp(10px, 3vh, 40px) auto 0; max-width: 900px; }
+.fecho-produtos img { width: 30%; aspect-ratio: var(--proporcao); object-fit: contain; object-position: 50% 100%; margin: 0 -1.5%; filter: drop-shadow(0 30px 26px rgba(0, 0, 0, .35)); }
+.fecho-produtos img:nth-child(2) { width: 38%; z-index: 1; }
+.fecho-selecao { margin: 34px auto 0; max-width: 52ch; font-size: 17px; opacity: .9; min-height: 1.5em; }
+.fecho-acoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 22px; }
+
+/* ---------- rodapé ---------- */
+
+.rodape { background: var(--escuro); color: #fff; padding: clamp(50px, 8vh, 90px) var(--margem) 0; overflow: hidden; }
+.rodape-colunas { display: grid; grid-template-columns: 1.4fr 1fr 1.6fr; gap: 30px; }
+.rodape h3 { font: 700 12px/1 var(--texto); letter-spacing: .12em; text-transform: uppercase; color: var(--acento); margin-bottom: 14px; }
+.rodape a { display: block; text-decoration: none; opacity: .8; font-size: 15px; padding: 4px 0; }
+.rodape a:hover { opacity: 1; text-decoration: underline; }
+.rodape p { font-size: 15px; opacity: .8; }
+.rodape .marca { display: block; opacity: 1; margin-bottom: 12px; }
+.rodape .aviso { font-size: 13.5px; opacity: .65; }
+.rodape-palavra { margin-top: clamp(30px, 6vh, 70px); font: italic 900 24vw/.74 var(--titulo); letter-spacing: -.04em; text-align: center; white-space: nowrap; margin-bottom: -.05em; }
+
+.recado { position: fixed; left: 50%; bottom: 26px; z-index: 80; transform: translate(-50%, 30px); opacity: 0; padding: 14px 22px; border-radius: 999px; background: var(--tinta); color: #fff; font: 600 15px/1.2 var(--texto); box-shadow: 0 14px 30px rgba(0, 0, 0, .35); transition: opacity .3s ease, transform .4s var(--mola); pointer-events: none; max-width: calc(100vw - 40px); text-align: center; }
+.recado.visivel { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- telas médias ---------- */
+
+@media (max-width: 1100px) {
+  .menu-links { display: none; }
+  .menu-selecao { margin-left: auto; }
+}
+
+/* ---------- celular: composição própria (o produto não viaja; cada seção tem o seu) ---------- */
+
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .menu { top: 10px; left: 12px; right: 12px; gap: 12px; padding: 6px 6px 6px 16px; }
+  .marca { font-size: 19px; }
+  .menu-selecao { font-size: 0; gap: 0; }
+  .menu-selecao b { font-size: 13px; }
+  .menu .botao { min-height: 40px; padding: 0 16px; font-size: 14px; }
+
+  .topo { --produto-h: min(96vw, 46svh); min-height: 620px; }
+  .palavra { top: 11svh; font-size: 24vw; }
+  .vaga { bottom: auto; top: 10svh; }
+  .faixa-curva { height: 5svh; }
+  .f1 { left: -3%; top: 9%; width: 24vw; }
+  .f2 { right: -4%; top: 30%; width: 20vw; }
+  .f3 { left: -6%; bottom: auto; top: 38%; width: 22vw; }
+  .f4 { display: none; }
+  .topo-texto { left: 20px; right: 20px; width: auto; min-width: 0; bottom: auto; top: calc(10svh + var(--produto-h) + 8px); }
+  .rotulo { margin-bottom: 8px; font-size: 11.5px; }
+  .variante-nome { font-size: 28px; }
+  .variante-nome em { display: inline; }
+  .variante-desc { margin-top: 8px; font-size: 15px; max-width: none; }
+  .topo-acoes { margin-top: 14px; }
+  .topo-acoes .botao { flex: 1; }
+  .topo-lado { left: 20px; right: 20px; width: auto; bottom: 5.5svh; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+  .lado-titulo br { display: none; }
+  .lado-titulo { font-size: 14px; }
+  .trocador { margin-top: 0; gap: 8px; }
+  .trocador button { width: 50px; border-radius: 15px; }
+
+  .apresenta { grid-template-columns: 1fr; gap: 10px; padding-top: 90px; }
+  .parada { height: min(50svh, 88vw); margin-bottom: 30px; }
+  .e1 { left: -6%; } .e2 { right: -4%; }
+  .linha { padding-top: 96px; }
+  .cartoes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
+  .cartao { margin-top: 52%; border-radius: 22px; padding-left: 12px; padding-right: 12px; }
+  .monte-palavra { font-size: 17vw; }
+  .monte-grade { grid-template-columns: 1fr; gap: 6px; padding-top: 30px; }
+  .monte-produto { width: min(70vw, 320px); }
+  .opcoes button { flex-direction: column; justify-content: center; gap: 4px; padding: 10px 4px; font-size: 13.5px; text-align: center; min-height: 86px; }
+  .monte-acoes .botao { flex: 1; }
+  .destaque-miolo { grid-template-columns: 1fr; gap: 0; padding-top: 70px; }
+  .destaque-produto { order: -1; width: min(50vw, 30svh); }
+  .acende { margin-top: 18px; }
+  .acende li { font-size: 7.6vw; }
+  .fecho-produtos img { width: 36%; margin: 0 -4%; }
+  .fecho-produtos img:nth-child(2) { width: 46%; }
+  .fecho-acoes .botao { flex: 1 1 100%; }
+  .rodape-colunas { grid-template-columns: 1fr; }
+}
+
+/* ---------- movimento reduzido: tudo visível, nada se mexe ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .flut img { animation: none; }
+  .js .palavra, .js .vaga, .js .topo-texto, .js .topo-lado, .js [data-revela], .js [data-letras] .l, .js .cartao:not(.chegou) .cartao-produto { opacity: 1; transform: none; filter: none; transition: none; }
+  .produto, .flut, .variante-texto { transition: opacity .2s; }
+}
+
+.rodape-palavra{font-size:17.5vw}
+.menu{padding:6px 24px 6px 18px}
+.menu .marca img{height:58px;width:auto}
+.rodape-logo{width:130px;margin-bottom:12px}
+.zap{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:70;width:62px;height:62px;border-radius:50%;background:#1FAF54;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.35);transition:transform .25s var(--mola)}
+.zap:hover{transform:scale(1.08)}
+.zap svg{width:36px;height:36px}
+@media(max-width:760px){.menu{padding:5px 16px 5px 12px;justify-content:space-between}.menu .marca img{height:50px}.monte-palavra{font-size:15vw}.topo-lado{right:90px}.lado-titulo{font-size:12px}.trocador button{width:46px}}
+
+.opcoes{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opcoes button{flex-direction:column;justify-content:center;text-align:center;padding:10px 4px}
+
+.flut.grao{filter:none}.flut.grao.p{filter:blur(2.5px)}.flut.grao img{filter:drop-shadow(0 6px 6px rgba(0,0,0,.3))}
+.f4{filter:none}.f3{filter:blur(3px)}
+@media(max-width:760px){.flut.grao{zoom:.6}.flut.grao.menos{display:none}}
+.fecho-produtos .pote{position:relative;width:30%;margin:0 -1.5%}
+.fecho-produtos .pote:nth-child(2){width:38%}
+.fecho-produtos .pote img{width:100%;margin:0;display:block;aspect-ratio:var(--proporcao);object-fit:contain;object-position:50% 100%}
+.fecho-produtos{touch-action:pan-y}
+.fecho-produtos .pote{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;--g:-6deg;--x:-10px;--y:-20px}
+.fecho-produtos .pote:nth-child(2){--g:4deg;--x:0px;--y:-30px}
+.fecho-produtos .pote:nth-child(3){--g:6deg;--x:10px;--y:-20px}
+.fecho-produtos .pote img{-webkit-user-drag:none;-webkit-touch-callout:none}
+.fecho-produtos .pote img:not(.sombra){position:relative;z-index:2;filter:none;transform-origin:50% 100%}
+.fecho-produtos .pote:nth-child(2) img:not(.sombra){z-index:3}
+.fecho-produtos .pote img.sombra{position:absolute;inset:0;height:100%;z-index:0;filter:brightness(0) blur(9px);opacity:.5;translate:16% -4%;transform-origin:50% 100%}
+.fecho-produtos .pote.mexe img:not(.sombra){animation:pote-mexe .9s ease-in-out}
+.fecho-produtos .pote.mexe img.sombra{animation:pote-sombra .9s ease-in-out}
+@keyframes pote-mexe{30%{translate:var(--x) var(--y);rotate:var(--g)}60%{translate:0 0;rotate:calc(var(--g)*-.5)}80%{rotate:calc(var(--g)*.2)}}
+@keyframes pote-sombra{30%{translate:calc(16% + var(--x)/4) calc(-4% + var(--y)/4);rotate:calc(var(--g)/4)}60%{translate:16% -4%;rotate:calc(var(--g)/-8)}}
+@media(prefers-reduced-motion:reduce){.fecho-produtos .pote.mexe img{animation:none}}
+@media(max-width:760px){.fecho-produtos .pote{width:36%;margin:0 -4%}.fecho-produtos .pote:nth-child(2){width:46%}}
+.destaque-produto.leite{position:relative}.destaque-produto.leite img{transform:none}#leite{position:absolute;left:-4%;top:-43.18%;width:108%;height:145.45%;pointer-events:none}
+/* sombras: contato (curta e escura) + ambiente (longa e suave), luz de cima à esquerda */
+.viajante{filter:drop-shadow(2px 5px 4px rgba(10,0,16,.42)) drop-shadow(16px 30px 30px rgba(10,0,16,.42))}
+.parada .produto,.destaque-produto img{filter:drop-shadow(2px 5px 4px rgba(10,0,16,.42)) drop-shadow(14px 30px 28px rgba(10,0,16,.45))}
+.cartao-produto{filter:drop-shadow(2px 4px 3px rgba(20,0,20,.38)) drop-shadow(10px 18px 14px rgba(20,0,20,.35))}
+.monte-produto>img{filter:drop-shadow(2px 4px 4px rgba(46,11,64,.3)) drop-shadow(16px 26px 24px rgba(46,11,64,.28))}
+.fecho-produtos .pote img:not(.sombra){filter:drop-shadow(2px 5px 4px rgba(10,0,16,.45))}
+.flut img{filter:drop-shadow(2px 4px 3px rgba(10,0,16,.3)) drop-shadow(14px 24px 18px rgba(10,0,16,.3))}
+.flut.grao{filter:none}.flut.grao img{filter:drop-shadow(1px 2px 1px rgba(10,0,16,.35)) drop-shadow(6px 10px 7px rgba(10,0,16,.3))}
+.em-volta,.cartao-produto .solto{filter:drop-shadow(1px 3px 2px rgba(10,0,16,.35)) drop-shadow(8px 14px 10px rgba(10,0,16,.3))}
+.caido{filter:drop-shadow(1px 2px 1px rgba(20,0,20,.45)) drop-shadow(4px 6px 5px rgba(20,0,20,.28))}
+.opcoes img{filter:drop-shadow(1px 3px 2px rgba(46,11,64,.3))}
+/* sombra no chão, sob a base dos copos */
+.vaga::before,.monte-produto::before,.fecho-produtos .pote::before{content:"";position:absolute;left:25%;width:58%;bottom:-2.2%;height:6.5%;border-radius:50%;background:radial-gradient(closest-side,rgba(8,0,12,.6),rgba(8,0,12,.28) 55%,transparent);pointer-events:none}
+.vaga::before{z-index:-1}
+.monte-produto::before{background:radial-gradient(closest-side,rgba(46,11,64,.45),rgba(46,11,64,.18) 55%,transparent)}
+</style>
+</head>
+<body>
+
+<nav class="menu" aria-label="Principal">
+  <a class="marca" href="#topo"><img src="img/logo.webp" alt="Açaí Regional"></a>
+  <div class="menu-links">
+    <a href="#linha">A linha</a>
+    <a href="#monte">Monte o seu</a>
+    <a href="#destaque">Por dentro</a>
+  </div>
+  <a class="menu-selecao" href="#fecho">Sua seleção <b id="conta-selecao">0</b></a>
+</nav>
+
+<main>
+
+
+<header class="topo" id="topo" data-variante="1">
+  <div class="topo-fundo" aria-hidden="true">
+    <div class="topo-brilho"></div>
+    <div class="palavra">AÇAÍ</div>
+
+    
+    <div class="flutuantes ativo" data-v="1"><div class="flut grao m" style="--d:20;left:3%;top:31%;width:44px"><img src="img/grao-2.webp" alt="" style="rotate:20deg;animation-delay:-0s"></div><div class="flut grao f menos" style="--d:4;left:13%;top:9%;width:30px"><img src="img/grao-3.webp" alt="" style="rotate:-40deg;animation-delay:-1s"></div><div class="flut grao p" style="--d:60;left:19%;top:27%;width:70px"><img src="img/grao-0.webp" alt="" style="rotate:10deg;animation-delay:-2s"></div><div class="flut grao m menos" style="--d:20;left:25%;top:13%;width:34px"><img src="img/grao-4.webp" alt="" style="rotate:65deg;animation-delay:-3s"></div><div class="flut grao f" style="--d:4;left:31%;top:6%;width:22px"><img src="img/grao-5.webp" alt="" style="rotate:-15deg;animation-delay:-4s"></div><div class="flut grao f menos" style="--d:4;left:29%;top:38%;width:28px"><img src="img/grao-6.webp" alt="" style="rotate:30deg;animation-delay:-5s"></div><div class="flut grao m" style="--d:20;left:36%;top:19%;width:30px"><img src="img/grao-2.webp" alt="" style="rotate:-60deg;animation-delay:-6s"></div><div class="flut grao f menos" style="--d:4;left:46%;top:5%;width:26px"><img src="img/grao-3.webp" alt="" style="rotate:25deg;animation-delay:-0s"></div><div class="flut grao m" style="--d:20;left:57%;top:8%;width:34px"><img src="img/grao-4.webp" alt="" style="rotate:-30deg;animation-delay:-1s"></div><div class="flut grao p menos" style="--d:60;left:67%;top:16%;width:56px"><img src="img/grao-1.webp" alt="" style="rotate:0deg;animation-delay:-2s"></div><div class="flut grao f" style="--d:4;left:72%;top:7%;width:24px"><img src="img/grao-5.webp" alt="" style="rotate:50deg;animation-delay:-3s"></div><div class="flut grao m menos" style="--d:20;left:81%;top:13%;width:36px"><img src="img/grao-6.webp" alt="" style="rotate:-20deg;animation-delay:-4s"></div><div class="flut grao f" style="--d:4;left:93%;top:9%;width:28px"><img src="img/grao-2.webp" alt="" style="rotate:40deg;animation-delay:-5s"></div><div class="flut grao f menos" style="--d:4;left:70%;top:33%;width:30px"><img src="img/grao-3.webp" alt="" style="rotate:70deg;animation-delay:-6s"></div><div class="flut grao m" style="--d:20;left:78%;top:40%;width:40px"><img src="img/grao-4.webp" alt="" style="rotate:-50deg;animation-delay:-0s"></div><div class="flut grao p menos" style="--d:60;left:95%;top:37%;width:72px"><img src="img/grao-0.webp" alt="" style="rotate:-25deg;animation-delay:-1s"></div><div class="flut grao f" style="--d:4;left:24%;top:51%;width:24px"><img src="img/grao-5.webp" alt="" style="rotate:15deg;animation-delay:-2s"></div><div class="flut grao f menos" style="--d:4;left:74%;top:54%;width:22px"><img src="img/grao-6.webp" alt="" style="rotate:-70deg;animation-delay:-3s"></div><div class="flut grao m" style="--d:20;left:90%;top:79%;width:42px"><img src="img/grao-1.webp" alt="" style="rotate:35deg;animation-delay:-4s"></div><div class="flut grao p menos" style="--d:60;left:10%;top:85%;width:54px"><img src="img/grao-4.webp" alt="" style="rotate:-10deg;animation-delay:-5s"></div><div class="flut grao m" style="--d:20;left:31%;top:82%;width:28px"><img src="img/grao-3.webp" alt="" style="rotate:55deg;animation-delay:-6s"></div><div class="flut grao m menos" style="--d:20;left:68%;top:85%;width:32px"><img src="img/grao-2.webp" alt="" style="rotate:-35deg;animation-delay:-0s"></div>
+      <div class="flut f1" style="--d:24"><img src="img/extra-1.webp" alt=""></div>
+      <div class="flut f2" style="--d:16"><img src="img/extra-2.webp" alt=""></div>
+      <div class="flut f3" style="--d:64"><img src="img/extra-1.webp" alt=""></div>
+      <div class="flut f4" style="--d:4"><img src="img/extra-2.webp" alt=""></div>
+    </div>
+    <div class="flutuantes" data-v="2">
+      <div class="flut f1" style="--d:24"><img src="img/extra-3.webp" alt=""></div>
+      <div class="flut f2" style="--d:16"><img src="img/extra-2.webp" alt=""></div>
+      <div class="flut f3" style="--d:64"><img src="img/extra-3.webp" alt=""></div>
+      <div class="flut f4" style="--d:4"><img src="img/extra-1.webp" alt=""></div>
+    </div>
+    <div class="flutuantes" data-v="3"><div class="flut grao m" style="--d:20;left:3%;top:31%;width:44px"><img src="img/grao-2.webp" alt="" style="rotate:20deg;animation-delay:-0s"></div><div class="flut grao f menos" style="--d:4;left:13%;top:9%;width:30px"><img src="img/grao-3.webp" alt="" style="rotate:-40deg;animation-delay:-1s"></div><div class="flut grao p" style="--d:60;left:19%;top:27%;width:70px"><img src="img/grao-0.webp" alt="" style="rotate:10deg;animation-delay:-2s"></div><div class="flut grao m menos" style="--d:20;left:25%;top:13%;width:34px"><img src="img/grao-4.webp" alt="" style="rotate:65deg;animation-delay:-3s"></div><div class="flut grao f" style="--d:4;left:31%;top:6%;width:22px"><img src="img/grao-5.webp" alt="" style="rotate:-15deg;animation-delay:-4s"></div><div class="flut grao f menos" style="--d:4;left:29%;top:38%;width:28px"><img src="img/grao-6.webp" alt="" style="rotate:30deg;animation-delay:-5s"></div><div class="flut grao m" style="--d:20;left:36%;top:19%;width:30px"><img src="img/grao-2.webp" alt="" style="rotate:-60deg;animation-delay:-6s"></div><div class="flut grao f menos" style="--d:4;left:46%;top:5%;width:26px"><img src="img/grao-3.webp" alt="" style="rotate:25deg;animation-delay:-0s"></div><div class="flut grao m" style="--d:20;left:57%;top:8%;width:34px"><img src="img/grao-4.webp" alt="" style="rotate:-30deg;animation-delay:-1s"></div><div class="flut grao p menos" style="--d:60;left:67%;top:16%;width:56px"><img src="img/grao-1.webp" alt="" style="rotate:0deg;animation-delay:-2s"></div><div class="flut grao f" style="--d:4;left:72%;top:7%;width:24px"><img src="img/grao-5.webp" alt="" style="rotate:50deg;animation-delay:-3s"></div><div class="flut grao m menos" style="--d:20;left:81%;top:13%;width:36px"><img src="img/grao-6.webp" alt="" style="rotate:-20deg;animation-delay:-4s"></div><div class="flut grao f" style="--d:4;left:93%;top:9%;width:28px"><img src="img/grao-2.webp" alt="" style="rotate:40deg;animation-delay:-5s"></div><div class="flut grao f menos" style="--d:4;left:70%;top:33%;width:30px"><img src="img/grao-3.webp" alt="" style="rotate:70deg;animation-delay:-6s"></div><div class="flut grao m" style="--d:20;left:78%;top:40%;width:40px"><img src="img/grao-4.webp" alt="" style="rotate:-50deg;animation-delay:-0s"></div><div class="flut grao p menos" style="--d:60;left:95%;top:37%;width:72px"><img src="img/grao-0.webp" alt="" style="rotate:-25deg;animation-delay:-1s"></div><div class="flut grao f" style="--d:4;left:24%;top:51%;width:24px"><img src="img/grao-5.webp" alt="" style="rotate:15deg;animation-delay:-2s"></div><div class="flut grao f menos" style="--d:4;left:74%;top:54%;width:22px"><img src="img/grao-6.webp" alt="" style="rotate:-70deg;animation-delay:-3s"></div><div class="flut grao m" style="--d:20;left:90%;top:79%;width:42px"><img src="img/grao-1.webp" alt="" style="rotate:35deg;animation-delay:-4s"></div><div class="flut grao p menos" style="--d:60;left:10%;top:85%;width:54px"><img src="img/grao-4.webp" alt="" style="rotate:-10deg;animation-delay:-5s"></div><div class="flut grao m" style="--d:20;left:31%;top:82%;width:28px"><img src="img/grao-3.webp" alt="" style="rotate:55deg;animation-delay:-6s"></div><div class="flut grao m menos" style="--d:20;left:68%;top:85%;width:32px"><img src="img/grao-2.webp" alt="" style="rotate:-35deg;animation-delay:-0s"></div>
+      <div class="flut f1" style="--d:24"><img src="img/extra-4.webp" alt=""></div>
+      <div class="flut f2" style="--d:16"><img src="img/extra-4.webp" alt=""></div>
+      <div class="flut f3" style="--d:64"><img src="img/extra-2.webp" alt=""></div>
+      <div class="flut f4" style="--d:4"><img src="img/extra-3.webp" alt=""></div>
+    </div>
+    <div class="faixa-curva"></div>
+  </div>
+
+  
+  <div class="vaga" id="vaga">
+    <div class="viajante" id="viajante">
+      <img class="produto ativo" data-v="1" data-inteiro src="img/produto-1.webp" alt="Copo de açaí clássico">
+      <img class="produto" data-v="2" data-inteiro src="img/produto-2.webp" alt="Copo de açaí com morango">
+      <img class="produto" data-v="3" data-inteiro src="img/produto-3.webp" alt="Copo de açaí com cupuaçu">
+    </div>
+  </div>
+
+  <div class="topo-texto">
+    <h1 class="rotulo">Açaí Regional <span>· no copo</span></h1>
+    <div class="variante-textos">
+      <div class="variante-texto ativo" data-v="1">
+        <p class="variante-nome">Clássico <em>banana e granola</em></p>
+        <p class="variante-desc">Açaí com banana em rodelas e granola por cima.</p>
+      </div>
+      <div class="variante-texto" data-v="2">
+        <p class="variante-nome">Morango <em>leite em pó</em></p>
+        <p class="variante-desc">Açaí com morango e leite em pó.</p>
+      </div>
+      <div class="variante-texto" data-v="3">
+        <p class="variante-nome">Cupuaçu <em>um toque regional</em></p>
+        <p class="variante-desc">Açaí com cupuaçu e granola.</p>
+      </div>
+    </div>
+    <div class="topo-acoes">
+      <a class="botao botao-acento" href="https://wa.me/?text=Ol%C3%A1%21%20Quero%20pedir%20um%20a%C3%A7a%C3%AD." target="_blank" rel="noopener">Pedir no WhatsApp</a>
+    </div>
+  </div>
+
+  <div class="topo-lado">
+    <p class="lado-titulo">Três sabores <br>pra começar</p>
+    
+    <div class="trocador" role="group" aria-label="Trocar a variante em destaque">
+      <button type="button" data-v="1" data-cor="#3B0A55" data-cor-luz="#8133A8" aria-pressed="true"><img src="img/produto-1.webp" alt=""><span>Clássico</span></button>
+      <button type="button" data-v="2" data-cor="#8E1238" data-cor-luz="#DA3A66" aria-pressed="false"><img src="img/produto-2.webp" alt=""><span>Morango</span></button>
+      <button type="button" data-v="3" data-cor="#6E430A" data-cor-luz="#B9831F" aria-pressed="false"><img src="img/produto-3.webp" alt=""><span>Cupuaçu</span></button>
+    </div>
+  </div>
+</header>
+
+
+<section class="apresenta" id="apresenta">
+  
+  <div class="parada" id="parada-1" data-parada>
+    <img class="produto ativo" data-v="1" data-inteiro src="img/produto-1.webp" alt="" loading="lazy">
+    <img class="produto" data-v="2" data-inteiro src="img/produto-2.webp" alt="" loading="lazy">
+    <img class="produto" data-v="3" data-inteiro src="img/produto-3.webp" alt="" loading="lazy">
+    
+  </div>
+  <div class="apresenta-texto">
+    <h2 class="titulo" data-letras>Cremoso, gelado <em>e do seu jeito.</em></h2>
+    <p class="mao" data-revela="surgir" data-atraso="250">você escolhe o que vai em cima</p>
+    <ul class="pontos">
+      <li data-revela="subir"><b>1</b><div><strong>Escolha o sabor</strong><span>Três combinações pra começar.</span></div></li>
+      <li data-revela="subir" data-atraso="120"><b>2</b><div><strong>Complete</strong><span>Toque nos acompanhamentos e veja cair no copo.</span></div></li>
+      <li data-revela="subir" data-atraso="240"><b>3</b><div><strong>Peça na conversa</strong><span>Um toque abre o WhatsApp.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+
+<section class="linha" id="linha">
+  <div class="linha-topo">
+    <h2 class="titulo tinta" data-letras>Escolha o seu</h2>
+    <p class="mao mao-escura" data-revela="surgir" data-atraso="250">tem um pra cada vontade</p>
+  </div>
+  <div class="cartoes">
+    
+    <article class="cartao" style="--cor:#3B0A55">
+      <div class="cartao-produto">
+        <img src="img/produto-1.webp" alt="Copo de açaí clássico" data-inteiro loading="lazy">
+        <img class="solto" src="img/extra-1.webp" alt="" aria-hidden="true" loading="lazy">
+      </div>
+      <p class="cartao-linha">Açaí no copo</p>
+      <h3>Clássico</h3>
+      <p>Açaí com banana em rodelas e granola por cima.</p>
+      <button type="button" class="mais" data-item="Clássico" aria-pressed="false" aria-label="Pôr Clássico na seleção"></button>
+    </article>
+    <article class="cartao" style="--cor:#8E1238">
+      <div class="cartao-produto">
+        <img src="img/produto-2.webp" alt="Copo de açaí com morango" data-inteiro loading="lazy">
+        <img class="solto" src="img/extra-3.webp" alt="" aria-hidden="true" loading="lazy">
+      </div>
+      <p class="cartao-linha">Açaí no copo</p>
+      <h3>Morango</h3>
+      <p>Açaí com morango e leite em pó.</p>
+      <button type="button" class="mais" data-item="Morango" aria-pressed="false" aria-label="Pôr Morango na seleção"></button>
+    </article>
+    <article class="cartao" style="--cor:#6E430A">
+      <div class="cartao-produto">
+        <img src="img/produto-3.webp" alt="Copo de açaí com cupuaçu" data-inteiro loading="lazy">
+        <img class="solto" src="img/extra-4.webp" alt="" aria-hidden="true" loading="lazy">
+      </div>
+      <p class="cartao-linha">Açaí no copo</p>
+      <h3>Cupuaçu</h3>
+      <p>Açaí com cupuaçu e granola.</p>
+      <button type="button" class="mais" data-item="Cupuaçu" aria-pressed="false" aria-label="Pôr Cupuaçu na seleção"></button>
+    </article>
+  </div>
+</section>
+
+
+
+<section class="monte" id="monte">
+  <div class="monte-palavra" aria-hidden="true"><span>SEU JEITO</span></div>
+  <div class="monte-grade">
+    <div class="monte-produto">
+      <div class="monte-zona" id="monte-zona" aria-hidden="true"></div>
+      
+      <img class="ativo" data-v="1" src="img/produto-1.webp" alt="Copo de açaí clássico" data-inteiro loading="lazy">
+      <img data-v="2" src="img/produto-2.webp" alt="Copo de açaí com morango" data-inteiro loading="lazy">
+      <img data-v="3" src="img/produto-3.webp" alt="Copo de açaí com cupuaçu" data-inteiro loading="lazy">
+    </div>
+    <div class="monte-lado">
+      <h2 class="titulo tinta" data-letras>Monte o seu</h2>
+      <p class="mao mao-escura" data-revela="surgir" data-atraso="250">toque e veja cair</p>
+      <div class="opcoes" role="group" aria-label="Escolha o que pôr"><button type="button" data-img="img/extra-1.webp" data-nome="banana"><img src="img/extra-1.webp" alt="" loading="lazy">Banana</button><button type="button" data-img="img/extra-3.webp" data-nome="morango"><img src="img/extra-3.webp" alt="" loading="lazy">Morango</button><button type="button" data-img="img/extra-5.webp" data-nome="granola"><img src="img/extra-5.webp" alt="" loading="lazy">Granola</button></div>
+      <p class="monte-resumo" aria-live="polite"><span>O seu:</span> <b id="monte-texto" data-base="Clássico">Clássico, sem extras</b></p>
+      <div class="monte-acoes">
+        <button type="button" class="botao botao-escuro" id="monte-guardar">Pôr na seleção</button>
+        <button type="button" class="botao botao-fio-escuro" id="monte-limpar">Começar de novo</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="destaque" id="destaque" data-presa data-telas="2.6" data-etapas="4">
+  <div class="palco">
+    <div class="destaque-miolo">
+      <div class="destaque-texto">
+        <p class="cartao-linha">Como pedir</p>
+        <h2 class="titulo">Do site pro <em>seu copo</em></h2>
+        <ul class="acende">
+          <li>Escolha o sabor</li>
+          <li>Monte os extras</li>
+          <li>Copie a seleção</li>
+          <li>Mande no WhatsApp</li>
+        </ul>
+      </div>
+      <div class="destaque-produto leite"><img src="img/produto-1.webp" alt="Copo de açaí clássico" data-inteiro><canvas id="leite" width="540" height="960" aria-hidden="true"></canvas></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="fecho" id="fecho">
+  <p class="selo-fecho" data-revela="surgir">Faça seu pedido</p>
+  <h2 class="titulo" data-letras>Bateu vontade <em>de açaí?</em></h2>
+  <div class="fecho-produtos">
+    <div class="pote"><img class="sombra" src="img/produto-2.webp" alt="" aria-hidden="true" loading="lazy"><img src="img/produto-2.webp" alt="Morango" data-revela="subir" data-inteiro loading="lazy"></div>
+    <div class="pote"><img class="sombra" src="img/produto-1.webp" alt="" aria-hidden="true" loading="lazy"><img src="img/produto-1.webp" alt="Clássico" data-revela="subir" data-inteiro loading="lazy"></div>
+    <div class="pote"><img class="sombra" src="img/produto-3.webp" alt="" aria-hidden="true" loading="lazy"><img src="img/produto-3.webp" alt="Cupuaçu" data-revela="subir" data-inteiro loading="lazy"></div>
+  </div>
+  <p class="fecho-selecao" id="fecho-selecao" aria-live="polite">Sua seleção está vazia. Toque no + de um produto pra guardar.</p>
+  <div class="fecho-acoes">
+    <a class="botao botao-acento" href="https://wa.me/?text=Ol%C3%A1%21%20Quero%20pedir%20um%20a%C3%A7a%C3%AD." target="_blank" rel="noopener">Pedir no WhatsApp</a>
+    <button type="button" class="botao botao-fio" id="copiar-selecao">Copiar minha seleção</button>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <div class="rodape-colunas">
+    <div>
+      <img class="rodape-logo" src="img/logo.webp" alt="Açaí Regional">
+      <p>Açaí no copo, montado do seu jeito.</p>
+    </div>
+    <div>
+      <h3>Produtos</h3>
+      <a href="#linha">Clássico</a><a href="#linha">Morango</a><a href="#linha">Cupuaçu</a>
+    </div>
+    <div>
+      <h3>Aviso</h3>
+      
+      <p class="aviso">Prévia para aprovação: sabores de exemplo e imagens ilustrativas geradas com IA. Confirme sabores e preços na conversa.</p>
+    </div>
+  </div>
+  <div class="rodape-palavra" aria-hidden="true">REGIONAL</div>
+</footer>
+
+<a class="zap" href="https://wa.me/?text=Ol%C3%A1%21%20Quero%20pedir%20um%20a%C3%A7a%C3%AD." target="_blank" rel="noopener" aria-label="Pedir no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" d="M16 3.5a12.5 12.5 0 0 0-10.8 18.8L3.5 28.5l6.4-1.7A12.5 12.5 0 1 0 16 3.5Z"/><path fill="#fff" d="M11.6 9.6c.5 0 .9 0 1.3 1l1.2 2.9c.1.3.1.6-.1.900l-.9 1.1c-.2.3-.1.5 0 .8 1.2 2 2.8 3.4 4.9 4.300.4.2.6.1.8-.1l1.1-1.4c.3-.3.5-.3.9-.2l2.8 1.4c.4.2.6.3.6.6 0 1.600-1.200 3.100-3 3.200-1.700.2-3.800-.2-6.500-1.700-3.400-2-6-5.400-6.400-7.600-.4-2.3.800-4.200 1.800-4.900.4-.300.9-.300 1.500-.300Z"/></svg></a>
+<div class="recado" id="recado" role="status" aria-live="polite"></div>
+
+<script>
+/* Site de Produto — modelo. © 2026 Enzo Barbatto — Sparo Automações. Uso conforme LICENCA.md.
+ *
+ * Partes (cada uma funciona sozinha; apague a que o seu site não usar):
+ *   1. abertura e menu
+ *   2. revelações e títulos que se montam letra por letra
+ *   3. trocador de variante: produto, flutuantes, textos e cor do "mundo" mudam juntos
+ *   4. o produto que viaja com a rolagem, de parada em parada (só no computador)
+ *   5. cartões: o produto salta pra cima do cartão quando ele aparece
+ *   6. seleção (o "+" dos cartões) e o fecho
+ *   7. monte o seu: toque e o item cai no produto
+ *   8. cena presa curta: a lista acende com a rolagem
+ *
+ * Regra de ouro: sem JavaScript ou com "reduzir movimento", a página já está
+ * completa. Tudo aqui só ANIMA o que já está visível.
+ */
+(() => {
+  "use strict";
+
+  const raiz = document.documentElement;
+  const reduzido = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const limitar = (v, a, b) => Math.min(b, Math.max(a, v));
+  const mix = (a, b, t) => a + (b - a) * t;
+  const faixa = (v, a, b) => limitar((v - a) / (b - a), 0, 1);
+  const suave = (t) => t * t * (3 - 2 * t);
+
+  /* ---------- 1. abertura e menu ---------- */
+  let abriu = false;
+  const abrir = () => { if (!abriu) { abriu = true; raiz.classList.add("pronto"); } };
+  if (reduzido) abrir();
+  else {
+    const primeiro = $(".viajante .produto.ativo");
+    if (primeiro && !primeiro.complete) primeiro.addEventListener("load", () => setTimeout(abrir, 300), { once: true });
+    else setTimeout(abrir, 300);
+    setTimeout(abrir, 2200); // nunca prende a pessoa esperando
+  }
+
+  const recado = $("#recado");
+  let recadoTempo;
+  function avisar(texto) {
+    if (!recado) return;
+    recado.textContent = texto;
+    recado.classList.add("visivel");
+    clearTimeout(recadoTempo);
+    recadoTempo = setTimeout(() => recado.classList.remove("visivel"), 2600);
+  }
+
+  const menu = $(".menu");
+  if (menu) {
+    const aoRolarMenu = () => menu.classList.toggle("rolou", scrollY > 40);
+    addEventListener("scroll", aoRolarMenu, { passive: true });
+    aoRolarMenu();
+  }
+
+  /* ---------- 2. revelações e títulos letra por letra ---------- */
+  $$("[data-revela][data-atraso]").forEach((el) => { el.style.transitionDelay = el.dataset.atraso + "ms"; });
+  if (!reduzido) {
+    $$("[data-letras]").forEach((el) => {
+      el.setAttribute("aria-label", el.textContent.replace(/\s+/g, " ").trim());
+      let i = 0;
+      const quebrar = (no) => {
+        [...no.childNodes].forEach((filho) => {
+          if (filho.nodeType === 3) {
+            const frag = document.createDocumentFragment();
+            filho.textContent.split(/(\s+)/).forEach((pedaco) => {
+              if (!pedaco) return;
+              if (/^\s+$/.test(pedaco)) { frag.append(" "); return; }
+              const palavra = document.createElement("span");
+              palavra.className = "p";
+              palavra.setAttribute("aria-hidden", "true");
+              [...pedaco].forEach((ch) => {
+                const l = document.createElement("span");
+                l.className = "l";
+                l.style.setProperty("--i", i++);
+                l.textContent = ch;
+                palavra.append(l);
+              });
+              frag.append(palavra);
+            });
+            filho.replaceWith(frag);
+          } else if (filho.nodeType === 1) quebrar(filho);
+        });
+      };
+      quebrar(el);
+    });
+  }
+  const alvosRevela = $$("[data-revela], [data-letras]");
+  if (reduzido || !("IntersectionObserver" in window)) alvosRevela.forEach((el) => el.classList.add("visto"));
+  else {
+    const obs = new IntersectionObserver((entradas) => {
+      entradas.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("visto"); obs.unobserve(e.target); } });
+    }, { threshold: 0.25, rootMargin: "0px 0px -8% 0px" });
+    alvosRevela.forEach((el) => obs.observe(el));
+  }
+
+  /* ---------- 3. trocador de variante ---------- */
+  const topo = $("#topo");
+  const botoesVariante = $$(".trocador button");
+  let automatico = null;
+
+  function trocarVariante(v) {
+    if (!topo || topo.dataset.variante === v) return;
+    const anterior = topo.dataset.variante;
+    $$(`.viajante .produto[data-v="${anterior}"]`).forEach((el) => {
+      el.classList.add("saindo");
+      setTimeout(() => el.classList.remove("saindo"), 760);
+    });
+    topo.dataset.variante = v;
+    // tudo que tem data-v na página acompanha: produto que viaja, paradas, flutuantes e textos
+    $$("[data-v]").forEach((el) => { if (!el.matches(".trocador button")) el.classList.toggle("ativo", el.dataset.v === v); });
+    botoesVariante.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === v)));
+    const botao = botoesVariante.find((b) => b.dataset.v === v);
+    if (botao?.dataset.cor) raiz.style.setProperty("--mundo", botao.dataset.cor);
+    if (botao?.dataset.corLuz) raiz.style.setProperty("--mundo-luz", botao.dataset.corLuz);
+    resumoMonte(); // o "monte o seu" passa a falar da variante nova (só roda depois que a página iniciou)
+  }
+  function pararAutomatico() { clearInterval(automatico); automatico = null; }
+  botoesVariante.forEach((b) => b.addEventListener("click", () => { pararAutomatico(); trocarVariante(b.dataset.v); }));
+  if (!reduzido && botoesVariante.length > 1) {
+    setTimeout(() => {
+      automatico = setInterval(() => {
+        if (scrollY > 60 || document.hidden) return; // só troca sozinho enquanto a pessoa está no topo
+        const ordem = botoesVariante.map((b) => b.dataset.v);
+        trocarVariante(ordem[(ordem.indexOf(topo.dataset.variante) + 1) % ordem.length]);
+      }, 4200);
+    }, 2400);
+  }
+
+  // os flutuantes acompanham o ponteiro de leve
+  if (topo && !reduzido && matchMedia("(pointer: fine)").matches) {
+    topo.addEventListener("pointermove", (e) => {
+      const r = topo.getBoundingClientRect();
+      topo.style.setProperty("--mx", (((e.clientX - r.left) / r.width) * 2 - 1).toFixed(3));
+      topo.style.setProperty("--my", (((e.clientY - r.top) / r.height) * 2 - 1).toFixed(3));
+    }, { passive: true });
+  }
+
+  /* ---------- 4. o produto que viaja com a rolagem ----------
+   * Paradas: a .vaga do topo e cada [data-parada], na ordem da página.
+   * Medimos tudo em coordenadas do DOCUMENTO (offsetTop/offsetLeft), que não
+   * mudam quando o produto se mexe. Medir com getBoundingClientRect durante a
+   * animação dá números errados, porque inclui as transformações.
+   * Ao chegar na última parada, o produto passa o bastão: some, e a imagem da
+   * própria parada aparece no mesmo lugar (classe .chegou).
+   * No celular o produto não viaja: cada seção mostra o seu, já no lugar. */
+  const viajante = $("#viajante");
+  const vaga = $("#vaga");
+  const paradas = $$("[data-parada]");
+  const telaGrande = matchMedia("(min-width: 761px)");
+  let medir = () => {};
+
+  if (viajante && vaga && paradas.length && !reduzido) {
+    const INCLINA = -15; // graus de inclinação no meio do caminho (alterna o lado a cada trecho)
+    const posicao = (el) => {
+      let x = 0, y = 0, n = el;
+      while (n) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
+      return { cx: x + el.offsetWidth / 2, by: y + el.offsetHeight, w: el.offsetWidth, h: el.offsetHeight };
+    };
+    let pontos = null;
+
+    const mover = () => {
+      if (!pontos) return;
+      const y = scrollY;
+      const ultimo = pontos.length - 1;
+      let k = 0;
+      while (k < ultimo && y > pontos[k + 1].rolagem) k++;
+      const chegou = k === ultimo;
+      paradas.forEach((p, i) => p.classList.toggle("chegou", chegou && i === ultimo - 1));
+      viajante.style.opacity = chegou ? "0" : "1";
+      if (chegou) return;
+      const a = pontos[k], b = pontos[k + 1];
+      const t = faixa(y, a.rolagem, b.rolagem), s = suave(t);
+      const cx = mix(a.cx, b.cx, s), by = mix(a.by, b.by, t), w = mix(a.w, b.w, s);
+      const giro = Math.sin(t * Math.PI) * INCLINA * (k % 2 ? -1 : 1);
+      const o = pontos[0];
+      viajante.style.transform = `translate(${(cx - o.cx).toFixed(1)}px, ${(by - o.by).toFixed(1)}px) rotate(${giro.toFixed(2)}deg) scale(${(w / o.w).toFixed(4)})`;
+    };
+
+    medir = () => {
+      if (!telaGrande.matches) { // celular: desliga a viagem
+        raiz.classList.remove("viagem");
+        viajante.style.transform = ""; viajante.style.opacity = "";
+        paradas.forEach((p) => p.classList.remove("chegou"));
+        pontos = null;
+        return;
+      }
+      raiz.classList.add("viagem");
+      const lista = [vaga, ...paradas].map(posicao);
+      // em que rolagem cada parada fica no centro da tela (a vaga do topo é a rolagem 0)
+      lista.forEach((p, i) => {
+        p.rolagem = i === 0 ? 0 : Math.max(lista[i - 1].rolagem + 120, p.by - p.h / 2 - innerHeight / 2);
+      });
+      pontos = lista;
+      mover();
+    };
+
+    let pedido = false;
+    addEventListener("scroll", () => {
+      if (pedido) return;
+      pedido = true;
+      requestAnimationFrame(() => { pedido = false; mover(); });
+    }, { passive: true });
+    addEventListener("resize", () => medir());
+    addEventListener("load", () => medir());
+    if (document.fonts?.ready) document.fonts.ready.then(() => medir());
+    // imagens que carregam depois podem mexer na altura da página: mede de novo
+    $$("img").forEach((img) => { if (!img.complete) img.addEventListener("load", () => medir(), { once: true }); });
+    medir();
+  }
+
+  /* ---------- 5. cartões: o produto salta quando o cartão aparece ---------- */
+  const cartoes = $$(".cartao");
+  if (reduzido || !("IntersectionObserver" in window)) cartoes.forEach((c) => c.classList.add("chegou"));
+  else {
+    const obsCartao = new IntersectionObserver((entradas) => {
+      entradas.forEach((e) => {
+        if (!e.isIntersecting) return;
+        const atraso = cartoes.indexOf(e.target) % 4 * 110;
+        setTimeout(() => e.target.classList.add("chegou"), atraso);
+        obsCartao.unobserve(e.target);
+      });
+    }, { threshold: 0.35 });
+    cartoes.forEach((c) => obsCartao.observe(c));
+  }
+
+  /* ---------- 6. seleção e fecho ---------- */
+  const selecao = new Set();
+  const conta = $("#conta-selecao");
+  const menuSelecao = $(".menu-selecao");
+  const fechoSelecao = $("#fecho-selecao");
+  function atualizarSelecao() {
+    if (conta) conta.textContent = selecao.size;
+    if (menuSelecao) {
+      menuSelecao.classList.toggle("tem", selecao.size > 0);
+      menuSelecao.classList.add("pulo");
+      setTimeout(() => menuSelecao.classList.remove("pulo"), 300);
+    }
+    if (fechoSelecao) {
+      fechoSelecao.textContent = selecao.size
+        ? "Sua seleção: " + [...selecao].join(", ") + "."
+        : "Sua seleção está vazia. Toque no + de um produto pra guardar.";
+    }
+  }
+  $$(".mais").forEach((b) => b.addEventListener("click", () => {
+    const item = b.dataset.item;
+    const entrou = !selecao.has(item);
+    entrou ? selecao.add(item) : selecao.delete(item);
+    b.setAttribute("aria-pressed", String(entrou));
+    b.setAttribute("aria-label", (entrou ? "Tirar " : "Pôr ") + item + (entrou ? " da seleção" : " na seleção"));
+    atualizarSelecao();
+    avisar(entrou ? item + " entrou na sua seleção" : item + " saiu da seleção");
+  }));
+  $("#copiar-selecao")?.addEventListener("click", async () => {
+    if (!selecao.size) { avisar("Sua seleção ainda está vazia"); return; }
+    const texto = "Minha seleção: " + [...selecao].join(", ");
+    try { await navigator.clipboard.writeText(texto); avisar("Seleção copiada. É só colar nas suas notas."); }
+    catch { avisar(texto); }
+  });
+
+  /* ---------- 7. monte o seu ---------- */
+  const zona = $("#monte-zona");
+  const monteProduto = $(".monte-produto");
+  const monteTexto = $("#monte-texto");
+  const montados = [];
+  const LIMITE = 8;
+  // o nome da base é o da variante escolhida no topo (texto do botão do trocador)
+  const base = () => botoesVariante.find((b) => b.getAttribute("aria-pressed") === "true")?.textContent.trim()
+    || monteTexto?.dataset.base || "";
+  function resumoMonte() {
+    if (!monteTexto) return;
+    const nomes = [...new Set(montados)];
+    monteTexto.textContent = nomes.length ? base() + " + " + nomes.join(" + ") : base() + ", puro";
+  }
+  if (zona) {
+    $$(".opcoes button").forEach((b) => b.addEventListener("click", () => {
+      if (montados.length >= LIMITE) { avisar("Já está cheio. Comece de novo pra trocar."); return; }
+      if (b.dataset.nome === "granola") { cairGraos(); montados.push("granola"); resumoMonte(); return; }
+      const img = document.createElement("img");
+      img.className = "caido";
+      img.src = b.dataset.img;
+      img.alt = "";
+      img.style.left = (14 + Math.random() * 72).toFixed(1) + "%";
+      img.style.top = (15 + Math.random() * 70).toFixed(1) + "%";
+      img.style.setProperty("--r0", (Math.random() * 120 - 60).toFixed(0) + "deg");
+      img.style.setProperty("--r1", (Math.random() * 50 - 25).toFixed(0) + "deg");
+      img.style.zIndex = String(Math.round(parseFloat(img.style.top)));
+      zona.append(img);
+      montados.push(b.dataset.nome);
+      resumoMonte();
+      if (reduzido) { img.classList.add("pousou"); return; }
+      requestAnimationFrame(() => requestAnimationFrame(() => img.classList.add("pousou")));
+      setTimeout(() => {
+        monteProduto.classList.remove("tremeu");
+        void monteProduto.offsetWidth;
+        monteProduto.classList.add("tremeu");
+      }, 430);
+    }));
+    // granola: cada grão cai sozinho, um depois do outro
+    function cairGraos() {
+      const total = 16;
+      for (let i = 0; i < total; i++) {
+        const g = document.createElement("img");
+        g.className = "caido";
+        g.src = "img/grao-" + (2 + Math.floor(Math.random() * 6)) + ".webp";
+        g.alt = "";
+        g.style.width = (9 + Math.random() * 4).toFixed(1) + "%";
+        g.style.left = (8 + (i * 37 % total) / (total - 1) * 84 + Math.random() * 6 - 3).toFixed(1) + "%";
+        g.style.top = (10 + Math.random() * 80).toFixed(1) + "%";
+        g.style.setProperty("--r0", (Math.random() * 360 - 180).toFixed(0) + "deg");
+        g.style.setProperty("--r1", (Math.random() * 120 - 60).toFixed(0) + "deg");
+        g.style.zIndex = String(Math.round(parseFloat(g.style.top)));
+        zona.append(g);
+        if (reduzido) { g.classList.add("pousou"); continue; }
+        const atraso = i * 75;
+        g.style.transitionDelay = atraso + "ms";
+        requestAnimationFrame(() => requestAnimationFrame(() => g.classList.add("pousou")));
+        setTimeout(() => { g.style.transitionDelay = "0ms"; }, atraso + 800);
+      }
+    }
+    $("#monte-limpar")?.addEventListener("click", () => {
+      $$(".caido", zona).forEach((img) => { img.style.transitionDelay = "0ms"; img.classList.add("saiu"); setTimeout(() => img.remove(), 420); });
+      montados.length = 0;
+      resumoMonte();
+    });
+    $("#monte-guardar")?.addEventListener("click", () => {
+      const nomes = [...new Set(montados)];
+      const item = nomes.length ? base() + " com " + nomes.join(", ") : base();
+      selecao.add(item);
+      atualizarSelecao();
+      avisar("Guardado: " + item);
+    });
+  }
+
+  /* ---------- 8. cena presa curta: a lista acende ----------
+   * <section data-presa data-telas="2.6" data-etapas="4"> com um .palco dentro.
+   * O palco fica preso enquanto a seção passa. O produto continua em cena
+   * (nada de cena presa onde só um vídeo muda). Use no máximo UMA por site. */
+  if (!reduzido) {
+    $$("[data-presa]").forEach((secao) => {
+      const etapas = parseInt(secao.dataset.etapas || "0", 10);
+      const itens = $$(".acende li", secao);
+      secao.style.setProperty("--telas", secao.dataset.telas || "2.6");
+      secao.setAttribute("data-etapa", "0");
+      const atualizar = () => {
+        const r = secao.getBoundingClientRect();
+        const percurso = secao.offsetHeight - innerHeight;
+        const prog = percurso > 0 ? limitar(-r.top / percurso, 0, 1) : 1;
+        secao.style.setProperty("--progresso", prog.toFixed(4));
+        const etapa = etapas ? limitar(Math.floor(prog * etapas + 0.35), 0, etapas) : 0;
+        if (secao.dataset.etapa !== String(etapa)) {
+          secao.dataset.etapa = String(etapa);
+          itens.forEach((li, i) => li.classList.toggle("acesa", i < etapa));
+        }
+      };
+      addEventListener("scroll", () => requestAnimationFrame(atualizar), { passive: true });
+      addEventListener("resize", atualizar);
+      atualizar();
+    });
+    medir(); // a cena presa mudou a altura da página
+  }
+})();
+
+</script>
+<script>
+(()=>{const c=document.getElementById('leite'),s=c.closest('[data-presa]');
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const g=c.getContext('2d'),q=Array.from({length:72},(_,i)=>{const m=new Image();m.src='img/leite/q'+String(i).padStart(2,'0')+'.webp';return m});
+let ult=-1;const des=()=>{const r=s.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight))),i=Math.round(p*71),m=q[i];
+if(i!==ult&&m.complete&&m.naturalWidth){ult=i;g.clearRect(0,0,c.width,c.height);g.drawImage(m,0,0,c.width,c.height)}};
+addEventListener('scroll',des,{passive:true});addEventListener('resize',des);q.forEach(m=>m.onload=des)})();
+</script>
+<script>
+(()=>{const area=document.querySelector('.fecho-produtos');let atual=null;
+const mexe=(e,toque)=>{const el=document.elementFromPoint(e.clientX,e.clientY),p=el&&el.closest('.pote');
+if(p===atual&&!toque)return;atual=p;if(p&&!p.classList.contains('mexe'))p.classList.add('mexe')};
+area.addEventListener('pointerdown',e=>mexe(e,true));
+area.addEventListener('pointermove',e=>mexe(e,false));
+['pointerleave','pointercancel','pointerup'].forEach(t=>area.addEventListener(t,()=>{atual=null}));
+area.addEventListener('animationend',e=>{if(e.animationName==='pote-mexe')e.target.closest('.pote').classList.remove('mexe')});
+})();
+</script>
+</body>
+</html>
