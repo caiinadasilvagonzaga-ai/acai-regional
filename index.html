@@ -416,6 +416,10 @@ html:not(.js) .flutuantes.ativo .flut,
 /* temas na fonte mais parecida com a da logo (AÇAÍ do topo e REGIONAL do rodapé ficam como estavam) */
 @font-face{font-family:"Lilita One";src:url("fonte/lilita.woff2") format("woff2");font-display:swap}
 .titulo,.variante-nome,.lado-titulo,.pontos b,.pontos strong,.cartao h3,.monte-palavra,.monte-resumo b,.acende li{font-family:"Lilita One","Arial Black",sans-serif;font-style:normal;font-weight:400;letter-spacing:.005em}
+/* descrição do topo na mesma letra de "tem um pra cada vontade" */
+@font-face{font-family:"Caveat Brush";src:url("fonte/caveat.woff2") format("woff2");font-display:swap}
+.topo-texto .variante-desc{font-family:var(--mao);font-size:clamp(23px,2vw,32px);line-height:1.1;font-weight:400;opacity:1}
+@media(max-width:760px) and (max-height:700px){.topo-texto .variante-desc{font-size:18px;line-height:1.05}}
 </style>
 </head>
 <body>
