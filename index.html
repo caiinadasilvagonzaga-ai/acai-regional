@@ -416,6 +416,8 @@ html:not(.js) .flutuantes.ativo .flut,
 /* temas na fonte mais parecida com a da logo (AÇAÍ do topo e REGIONAL do rodapé ficam como estavam) */
 @font-face{font-family:"Lilita One";src:url("fonte/lilita.woff2") format("woff2");font-display:swap}
 .titulo,.variante-nome,.lado-titulo,.pontos b,.pontos strong,.cartao h3,.monte-palavra,.monte-resumo b,.acende li{font-family:"Lilita One","Arial Black",sans-serif;font-style:normal;font-weight:400;letter-spacing:.005em}
+/* leite no copo que acabou de descer: mesmos quadros do "Como pedir" */
+#leite-chegada{position:absolute;left:-4%;top:-43.18%;width:108%;height:145.45%;z-index:2;pointer-events:none;-webkit-mask-image:linear-gradient(transparent,#000 16%);mask-image:linear-gradient(transparent,#000 16%)}
 </style>
 </head>
 <body>
@@ -1080,6 +1082,22 @@ copo(topo.dataset.variante).forEach(el=>el.animate([{transform:'translateX('+(la
 });
 topo.addEventListener('pointercancel',solta);topo.addEventListener('pointerleave',solta);
 })();
+</script>
+<script>
+(()=>{const parada=document.getElementById('parada-1');
+if(!parada||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const c=document.createElement('canvas');c.id='leite-chegada';c.width=540;c.height=960;c.setAttribute('aria-hidden','true');parada.appendChild(c);
+const g=c.getContext('2d'),q=Array.from({length:72},(_,i)=>{const m=new Image();m.src='img/leite/q'+String(i).padStart(2,'0')+'.webp';return m});
+let rafa=0,dentro=false;
+const pinta=x=>{const i=Math.floor(x),f=x-i,m=q[i],n=q[Math.min(71,i+1)];
+if(!(m.complete&&m.naturalWidth&&n.complete&&n.naturalWidth))return;
+g.clearRect(0,0,c.width,c.height);g.globalCompositeOperation='source-over';g.globalAlpha=1-f;g.drawImage(m,0,0,c.width,c.height);
+g.globalCompositeOperation='lighter';g.globalAlpha=f;g.drawImage(n,0,0,c.width,c.height);g.globalAlpha=1};
+// o copo chegou: o leite cai sozinho, em pouco menos de 3 segundos; saiu, limpa para cair de novo
+new MutationObserver(()=>{const agora=parada.classList.contains('chegou');if(agora===dentro)return;dentro=agora;
+cancelAnimationFrame(rafa);g.clearRect(0,0,c.width,c.height);if(!agora)return;
+let ini=0;const passo=t=>{ini=ini||t;const p=Math.min(1,(t-ini)/2800);pinta(p*71);if(p<1)rafa=requestAnimationFrame(passo)};
+rafa=requestAnimationFrame(passo)}).observe(parada,{attributes:true,attributeFilter:['class']})})();
 </script>
 </body>
 </html>
