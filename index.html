@@ -398,6 +398,8 @@ html:not(.js) .flutuantes.ativo .flut,
 .flut img,.flut.grao img{filter:drop-shadow(1px 3px 3px rgba(10,0,16,.3))}
 .flut,.flut.f3,.flut.grao.p{filter:none}
 }
+/* celular: sem filtro no copo que viaja, para não redesenhar a cada quadro */
+@media (max-width:760px),(pointer:coarse){.viajante{filter:none;backface-visibility:hidden}}
 </style>
 </head>
 <body>
@@ -788,10 +790,13 @@ html:not(.js) .flutuantes.ativo .flut,
       return { cx: x + el.offsetWidth / 2, by: y + el.offsetHeight, w: el.offsetWidth, h: el.offsetHeight };
     };
     let pontos = null;
+    // no toque, a posição persegue a rolagem aos poucos, em vez de pular de evento em evento
+    const toque = matchMedia("(pointer: coarse)").matches;
+    let ySuave = null, rodando = false, antes = 0, largura = innerWidth;
 
     const mover = () => {
       if (!pontos) return;
-      const y = scrollY;
+      const y = toque && ySuave !== null ? ySuave : scrollY;
       const ultimo = pontos.length - 1;
       let k = 0;
       while (k < ultimo && y > pontos[k + 1].rolagem) k++;
@@ -804,7 +809,7 @@ html:not(.js) .flutuantes.ativo .flut,
       const cx = mix(a.cx, b.cx, s), by = mix(a.by, b.by, t), w = mix(a.w, b.w, s);
       const giro = Math.sin(t * Math.PI) * INCLINA * (k % 2 ? -1 : 1);
       const o = pontos[0];
-      viajante.style.transform = `translate(${(cx - o.cx).toFixed(1)}px, ${(by - o.by).toFixed(1)}px) rotate(${giro.toFixed(2)}deg) scale(${(w / o.w).toFixed(4)})`;
+      viajante.style.transform = `translate3d(${(cx - o.cx).toFixed(2)}px, ${(by - o.by).toFixed(2)}px, 0) rotate(${giro.toFixed(2)}deg) scale(${(w / o.w).toFixed(4)})`;
     };
 
     medir = () => {
@@ -825,13 +830,29 @@ html:not(.js) .flutuantes.ativo .flut,
       mover();
     };
 
-    let pedido = false;
+    const quadro = (agora) => {
+      const dt = antes ? Math.min(64, agora - antes) : 16;
+      antes = agora;
+      if (toque && ySuave !== null) {
+        ySuave += (scrollY - ySuave) * (1 - Math.exp(-dt / 90));
+        if (Math.abs(scrollY - ySuave) < .5) ySuave = scrollY;
+      } else ySuave = scrollY;
+      mover();
+      if (ySuave !== scrollY) requestAnimationFrame(quadro);
+      else { rodando = false; antes = 0; }
+    };
+    ySuave = scrollY;
     addEventListener("scroll", () => {
-      if (pedido) return;
-      pedido = true;
-      requestAnimationFrame(() => { pedido = false; mover(); });
+      if (rodando) return;
+      rodando = true;
+      requestAnimationFrame(quadro);
     }, { passive: true });
-    addEventListener("resize", () => medir());
+    // no celular a barra do navegador muda a altura o tempo todo: só remede se a largura mudar
+    addEventListener("resize", () => {
+      if (toque && innerWidth === largura) return;
+      largura = innerWidth;
+      medir();
+    });
     addEventListener("load", () => medir());
     if (document.fonts?.ready) document.fonts.ready.then(() => medir());
     // imagens que carregam depois podem mexer na altura da página: mede de novo
