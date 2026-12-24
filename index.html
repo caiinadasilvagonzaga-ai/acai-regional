@@ -400,6 +400,9 @@ html:not(.js) .flutuantes.ativo .flut,
 }
 /* celular: sem filtro no copo que viaja, para não redesenhar a cada quadro */
 @media (max-width:760px),(pointer:coarse){.viajante{filter:none;backface-visibility:hidden}}
+/* "Como pedir" passa direto, sem prender a tela */
+.destaque .palco{position:relative;min-height:0;padding:clamp(70px,14vh,150px) 0 clamp(50px,9vh,100px)}
+#leite{-webkit-mask-image:linear-gradient(transparent,#000 16%);mask-image:linear-gradient(transparent,#000 16%)}
 </style>
 </head>
 <body>
@@ -572,7 +575,7 @@ html:not(.js) .flutuantes.ativo .flut,
 </section>
 
 
-<section class="destaque" id="destaque" data-presa data-telas="2.6" data-etapas="4">
+<section class="destaque" id="destaque">
   <div class="palco">
     <div class="destaque-miolo">
       <div class="destaque-texto">
@@ -1014,12 +1017,21 @@ html:not(.js) .flutuantes.ativo .flut,
 
 </script>
 <script>
-(()=>{const c=document.getElementById('leite'),s=c.closest('[data-presa]');
+(()=>{const c=document.getElementById('leite');
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 const g=c.getContext('2d'),q=Array.from({length:72},(_,i)=>{const m=new Image();m.src='img/leite/q'+String(i).padStart(2,'0')+'.webp';return m});
-let ult=-1;const des=()=>{const r=s.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight))),i=Math.round(p*71),m=q[i];
-if(i!==ult&&m.complete&&m.naturalWidth){ult=i;g.clearRect(0,0,c.width,c.height);g.drawImage(m,0,0,c.width,c.height)}};
-addEventListener('scroll',des,{passive:true});addEventListener('resize',des);q.forEach(m=>m.onload=des)})();
+let p=null,antes=0,rodando=false,feito=-1;
+// o leite cai enquanto o copo atravessa a tela
+const alvo=()=>{const r=c.parentElement.getBoundingClientRect();return Math.min(1,Math.max(0,(innerHeight*.92-(r.top+r.height/2))/(innerHeight*.62)))};
+const quadro=agora=>{const dt=antes?Math.min(64,agora-antes):16;antes=agora;const a=alvo();
+p=p===null?a:p+(a-p)*(1-Math.exp(-dt/180));if(Math.abs(a-p)<.002)p=a;
+const x=p*71,i=Math.floor(x),f=x-i,m=q[i],n=q[Math.min(71,i+1)];
+if(x!==feito&&m.complete&&m.naturalWidth&&n.complete&&n.naturalWidth){feito=x;g.clearRect(0,0,c.width,c.height);
+g.globalCompositeOperation='source-over';g.globalAlpha=1-f;g.drawImage(m,0,0,c.width,c.height);
+g.globalCompositeOperation='lighter';g.globalAlpha=f;g.drawImage(n,0,0,c.width,c.height);g.globalAlpha=1}
+if(p!==a)requestAnimationFrame(quadro);else{rodando=false;antes=0}};
+const liga=()=>{if(!rodando){rodando=true;requestAnimationFrame(quadro)}};
+addEventListener('scroll',liga,{passive:true});addEventListener('resize',liga);q.forEach(m=>m.onload=liga);liga()})();
 </script>
 <script>
 (()=>{const area=document.querySelector('.fecho-produtos');let atual=null;
